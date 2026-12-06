@@ -4,7 +4,7 @@ Traitement de flux Kafka avec Spring Cloud Stream et Kafka Streams.
 
 Dépôt : [abdoheddaya/kafka-spring-cloud-stream](https://github.com/abdoheddaya/kafka-spring-cloud-stream).
 
-Cette version adapte un projet existant avec autorisation. L'historique Git conserve les contributions d'origine ; les nouveaux commits ne revendiquent que leurs propres modifications.
+Ce dépôt reprend un projet existant avec autorisation. Les nouveaux commits décrivent l'import de cette version et sa documentation ; ils ne revendiquent pas la création du code d'origine. Les anciens commits et leurs auteurs sont conservés dans [la branche d'archive](https://github.com/abdoheddaya/kafka-spring-cloud-stream/tree/archive/history-before-import-20261206215103). Voir [PROVENANCE.md](PROVENANCE.md).
 
 ## Prérequis et exécution
 
@@ -40,7 +40,7 @@ l'indisponibilité temporaire suivie de la reprise du flux.
 
 Aucune licence de projet n'est fournie dans le dépôt source inspecté. Cette adaptation est publiée sur la base de l'autorisation de reprise, modification et publication déclarée par le responsable de ce dépôt. Elle n'ajoute aucune licence ni autorisation générale de réutilisation. Les avis de tiers restent applicables.
 
-Les captures historiques ont été retirées de cette version pour ne pas republier de données personnelles ni de secrets de démonstration. Elles restent présentes dans l'historique conservé ; tout identifiant réel qui y aurait figuré doit être révoqué ou renouvelé.
+Les captures historiques ont été retirées de cette version pour ne pas republier de données personnelles ni de secrets de démonstration. Elles restent présentes dans l'historique archivé ; tout identifiant réel qui y aurait figuré doit être révoqué ou renouvelé.
 
 Les identifiants et mots de passe de démonstration ne conviennent pas à la production. Le changement des espaces de noms Java peut rendre incompatibles d'anciens événements Axon sérialisés : utiliser un environnement de démonstration neuf ou prévoir une migration explicite, sans effacer les données existantes.
 
