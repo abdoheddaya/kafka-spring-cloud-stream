@@ -14,6 +14,8 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+import org.apache.kafka.streams.errors.InvalidStateStoreException;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -45,21 +47,26 @@ public class PageEventController {
     @GetMapping(path = "/analytics",produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<Map<String, Long>> analytics(){
         return Flux.interval(Duration.ofSeconds(1))
-                .map(sequence->{
-                    Map<String,Long> stringLongMap=new HashMap<>();
-                    ReadOnlyWindowStore<String, Long> windowStore = interactiveQueryService.getQueryableStore("count-store", QueryableStoreTypes.windowStore());
-                    Instant now=Instant.now();
-                    Instant from=now.minusMillis(5000);
-                    KeyValueIterator<Windowed<String>, Long> fetchAll = windowStore.fetchAll(from, now);
-                    //WindowStoreIterator<Long> fetchAll = windowStore.fetch(page, from, now);
-                    while (fetchAll.hasNext()){
-                        KeyValue<Windowed<String>, Long> next = fetchAll.next();
-                        stringLongMap.put(next.key.key(),next.value);
-                    }
-                    return stringLongMap;
-                });
+                .concatMap(sequence -> Mono.fromCallable(this::readCounts)
+                        // Startup and rebalancing temporarily make stores unavailable.
+                        // Keep the SSE connection alive and retry on the next tick.
+                        .onErrorResume(InvalidStateStoreException.class, error -> Mono.empty()));
     }
 
+    Map<String, Long> readCounts() {
+        Map<String, Long> counts = new HashMap<>();
+        ReadOnlyWindowStore<String, Long> windowStore =
+                interactiveQueryService.getQueryableStore("count-store", QueryableStoreTypes.windowStore());
+        Instant now = Instant.now();
+        try (KeyValueIterator<Windowed<String>, Long> iterator =
+                     windowStore.fetchAll(now.minusMillis(5000), now)) {
+            while (iterator.hasNext()) {
+                KeyValue<Windowed<String>, Long> next = iterator.next();
+                counts.put(next.key.key(), next.value);
+            }
+        }
+        return counts;
+    }
 
 
 }

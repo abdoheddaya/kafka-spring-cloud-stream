@@ -1,9 +1,10 @@
-version: '3'
 services:
   zookeeper:
     image: confluentinc/cp-zookeeper:7.3.0
     container_name: zookeeper
     environment:
+      # The bundled legacy JDK cannot detect cgroups on recent Docker kernels.
+      JAVA_TOOL_OPTIONS: "-XX:-UseContainerSupport -Xmx256m"
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
 
@@ -17,6 +18,7 @@ services:
     depends_on:
       - zookeeper
     environment:
+      JAVA_TOOL_OPTIONS: "-XX:-UseContainerSupport -Xmx384m"
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: 'zookeeper:2181'
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT

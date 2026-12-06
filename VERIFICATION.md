@@ -1,26 +1,29 @@
-# Vérifications de cette adaptation
+# Vérifications après corrections
 
-Vérifications exécutées le 6 décembre 2026 avec Java 21. Commande Maven : `mvnw.cmd -B -ntp test` dans chaque module (le wrapper fourni par un autre projet est utilisé pour le POM racine sans wrapper de ecom-ms-app).
+Vérifications exécutées le 6 décembre 2026 avec Java 21, Node.js 22 et Docker Desktop démarré.
 
-## Résultats Maven
+## Corrections
 
-### root
+Options JVM explicites pour les images Confluent 7.3.0, afin de contourner leur erreur de détection cgroups sur Docker récent. Limites de heap explicites ; clé Compose version obsolète retirée. Le flux analytics attend la disponibilité du store au démarrage/rééquilibrage au lieu de terminer en erreur ; les itérateurs sont fermés. Un test de régression couvre cette reprise.
 
-- Résultat : succès.
-- Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+## Tests Maven
 
-```text
-[ERROR] Surefire is going to kill self fork JVM. The exit has elapsed 30 seconds after System.exit(0).
-```
+Commande : `mvnw.cmd -B -ntp test`, exécutée dans chaque module.
 
-## Contrôles statiques et limites
+| Module | Résultat | Tests |
+|---|---|---|
+| root | Succès | 1, Failures: 0, Errors: 0, Skipped: 0 |
 
-- Cohérence des chemins et des espaces de noms Java, XML des POM, liens locaux Markdown et `git diff --check` : succès.
-- Maven Wrapper et ses avis de tiers : inchangés.
-- Historique d’origine conservé ; seules les modifications de cette adaptation sont attribuées au responsable du dépôt.
-- Les dépendances externes, les versions de frameworks et la logique métier n’ont pas été mises à niveau dans le cadre de cette adaptation.
-- `docker compose config --quiet` : succès ; avertissement de clé `version` obsolète pour Kafka.
-- Le moteur Docker local est arrêté : aucun scénario fonctionnel complet avec conteneurs n’a été validé.
-- Les captures historiques sont retirées de la version courante pour éviter la republication de données personnelles et de secrets de démonstration. Elles restent dans l’historique conservé ; révoquer tout identifiant réel qui y aurait figuré.
-- Aucune licence de projet trouvée ni licence ajoutée : publication sur la base de l’autorisation déclarée.
-- Le dépôt de destination ne présentait aucune référence Git avant l’import.
+Test supplémentaire : `mvnw.cmd -B -ntp -Dtest=PageEventControllerTests test` : succès (1 test). Le store est simulé indisponible au premier tick, puis disponible ; le test vérifie le compteur produit et la fermeture de l’itérateur.
+
+## Vérifications avec services réels
+
+- Real Kafka broker: HTTP producer publishes R2; supplier/Streams window store produces live analytics SSE counters
+
+Les conteneurs de vérification sont isolés des projets existants. Ports utilisés : PostgreSQL 15432, MySQL 13306, Axon 18124/18024, Kafka 19092, Keycloak 18080. Les applications sont lancées avec des surcharges locales de ports et de connexions ; les bases existantes ne sont pas modifiées.
+
+## Portée et limites
+
+Les tests autonomes ne remplacent pas les scénarios avec services réels. Les scénarios ci-dessus sont des tests de bon fonctionnement ciblés, pas une validation exhaustive de tous les cas métier, de la charge ni du déploiement en production. Aucun test navigateur de bout en bout n’a été exécuté.
+
+Historique d’origine et avis tiers conservés. Aucune licence nouvelle ajoutée. Les identifiants du realm Keycloak importé sont des données publiques de démonstration locale, jamais à réutiliser en production. Les anciennes captures restent dans l’historique ; révoquer tout secret réel qui y aurait figuré.

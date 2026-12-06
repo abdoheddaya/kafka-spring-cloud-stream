@@ -25,6 +25,17 @@ Exécuter chaque service dans un terminal distinct, depuis son propre dossier :
 # Après arrêt du service, revenir à la racine avant de choisir un autre service.
 ```
 
+## Compatibilité Docker et disponibilité des statistiques
+
+Les images Confluent 7.3.0 contiennent un ancien Java dont la détection cgroups
+échoue sur certains Docker récents. Le fichier Compose désactive cette détection
+pour ces conteneurs et fixe explicitement leur heap.
+
+Le flux `/analytics` attend désormais que le store Kafka Streams soit disponible
+au démarrage ou après un rééquilibrage, au lieu de terminer en erreur HTTP 500.
+Les itérateurs du store sont fermés après lecture. Un test de régression couvre
+l'indisponibilité temporaire suivie de la reprise du flux.
+
 ## Droits et limites
 
 Aucune licence de projet n'est fournie dans le dépôt source inspecté. Cette adaptation est publiée sur la base de l'autorisation de reprise, modification et publication déclarée par le responsable de ce dépôt. Elle n'ajoute aucune licence ni autorisation générale de réutilisation. Les avis de tiers restent applicables.
