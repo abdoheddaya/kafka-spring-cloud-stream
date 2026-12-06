@@ -1,4 +1,4 @@
-package halima.idouaksim.kafkaspringcloudstreams.events;
+package io.github.abdoheddaya.kafkaspringcloudstreams.events;
 
 
 import java.util.Date;

@@ -1,6 +1,6 @@
-package halima.idouaksim.kafkaspringcloudstreams.handlers;
+package io.github.abdoheddaya.kafkaspringcloudstreams.handlers;
 
-import halima.idouaksim.kafkaspringcloudstreams.events.PageEvent;
+import io.github.abdoheddaya.kafkaspringcloudstreams.events.PageEvent;
 import org.apache.kafka.common.serialization.Serdes;
 import org.apache.kafka.streams.KeyValue;
 import org.apache.kafka.streams.kstream.Grouped;

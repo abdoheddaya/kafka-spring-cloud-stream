@@ -1,3 +1,40 @@
+# kafka-spring-cloud-stream
+
+Traitement de flux Kafka avec Spring Cloud Stream et Kafka Streams.
+
+Dépôt : [abdoheddaya/kafka-spring-cloud-stream](https://github.com/abdoheddaya/kafka-spring-cloud-stream).
+
+Cette version adapte un projet existant avec autorisation. L'historique Git conserve les contributions d'origine ; les nouveaux commits ne revendiquent que leurs propres modifications.
+
+## Prérequis et exécution
+
+- JDK 21 recommandé ; les versions Java déclarées dans chaque pom.xml restent inchangées.
+- Maven Wrapper fourni dans chaque service (pas besoin de Maven global).
+- Docker Compose pour les dépendances lorsque le dépôt fournit un fichier compose.
+
+Démarrer Kafka avec `docker compose up -d`, puis lancer Spring Boot. Le port configuré de cette application est 8083.
+
+Exécuter chaque service dans un terminal distinct, depuis son propre dossier :
+
+```sh
+# .
+# Depuis la racine
+# Windows : .\mvnw.cmd test
+./mvnw test
+./mvnw spring-boot:run
+# Après arrêt du service, revenir à la racine avant de choisir un autre service.
+```
+
+## Droits et limites
+
+Aucune licence de projet n'est fournie dans le dépôt source inspecté. Cette adaptation est publiée sur la base de l'autorisation de reprise, modification et publication déclarée par le responsable de ce dépôt. Elle n'ajoute aucune licence ni autorisation générale de réutilisation. Les avis de tiers restent applicables.
+
+Les captures historiques ont été retirées de cette version pour ne pas republier de données personnelles ni de secrets de démonstration. Elles restent présentes dans l'historique conservé ; tout identifiant réel qui y aurait figuré doit être révoqué ou renouvelé.
+
+Les identifiants et mots de passe de démonstration ne conviennent pas à la production. Le changement des espaces de noms Java peut rendre incompatibles d'anciens événements Axon sérialisés : utiliser un environnement de démonstration neuf ou prévoir une migration explicite, sans effacer les données existantes.
+
+## Documentation technique conservée
+
 # Rapport de TP : Architecture pilotée par les événements avec Kafka, Spring Cloud Stream et Kafka Streams
 
 
@@ -86,7 +123,7 @@ services:
 docker compose up -d
 ```
 
-![img.png](img.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 Les deux conteneurs `zookeeper` et `broker` sont démarrés (vérification possible avec `docker ps`).
 
@@ -98,7 +135,7 @@ On lance un consumer qui s'abonne au topic `R2` à l'intérieur du conteneur `br
 docker exec --interactive --tty broker kafka-console-consumer --bootstrap-server broker:9092 --topic R2
 ```
 
-![img_1.png](img_1.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 3.4 Test avec le producer console
 
@@ -108,7 +145,7 @@ Dans un second terminal, on lance un producer sur le même topic `R2`, puis on s
 docker exec --interactive --tty broker kafka-console-producer --bootstrap-server broker:9092 --topic R2
 ```
 
-![img_2.png](img_2.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 Les messages saisis côté producer apparaissent côté consumer. Le léger décalage observé vient du mécanisme de **polling** du consumer.
 
@@ -120,7 +157,7 @@ Par défaut, un consumer ne reçoit que les nouveaux messages. L'option `--from-
 docker exec --interactive --tty broker kafka-console-consumer --bootstrap-server broker:9092 --topic R2 --from-beginning
 ```
 
-![img_3.png](img_3.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ---
 
@@ -176,7 +213,7 @@ public class PageEventController {
 
 Test dans le navigateur : `http://localhost:8080/publish?name=P1&topic=R2`
 
-![img_4.png](img_4.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 Le message publié est reçu par le `kafka-console-consumer` abonné au topic `R2`.
 
@@ -206,8 +243,8 @@ spring.cloud.function.definition=pageEventConsumer
 spring.cloud.stream.bindings.pageEventConsumer-in-0.destination=R2
 ```
 
-![img_5.png](img_5.png)
-![img_6.png](img_6.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 Dès qu'un message arrive dans le topic `R2`, il est consommé et affiché dans la console de l'application.
 
@@ -235,7 +272,7 @@ spring.cloud.stream.bindings.pageEventSupplier-out-0.destination=R3
 spring.cloud.stream.poller.fixed-delay=200
 ```
 
-![img_7.png](img_7.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.6 Service Kafka Streams : Real Time Stream Processing
 
@@ -267,11 +304,11 @@ spring.cloud.stream.bindings.kStreamFunction-out-0.destination=R4
 
 **Contenu du topic `R3`** (flux produit par le supplier) :
 
-![img_8.png](img_8.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 **Contenu du topic `R4`** (résultat du traitement Kafka Streams) :
 
-![img_9.png](img_9.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 Pour afficher la **clé** et la **valeur** (de type `Long`) du topic `R4`, il faut préciser les deserializers dans le consumer console :
 
@@ -285,7 +322,7 @@ docker exec --interactive --tty broker kafka-console-consumer \
   --property value.deserializer=org.apache.kafka.common.serialization.LongDeserializer
 ```
 
-![img_10.png](img_10.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.7 Agrégation avec `groupByKey` / `groupBy`
 
@@ -297,7 +334,7 @@ L'opérateur `groupBy` regroupe les messages par clé (le nom de la page), puis 
 spring.cloud.stream.kafka.streams.binder.configuration.commit.interval.ms=1000
 ```
 
-![img_11.png](img_11.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 Le compteur est **cumulatif** depuis le démarrage du flux.
 
@@ -321,7 +358,7 @@ public Function<KStream<String, PageEvent>, KStream<String, Long>> kStreamFuncti
 
 > **Point d'attention :** la durée de la fenêtre est exprimée en **millisecondes**. Écrire `5000` correspond bien à 5 secondes. Une confusion avec des secondes (fenêtre de 5000 secondes) empêche l'obtention de résultats avant très longtemps.
 
-![img_12.png](img_12.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 4.9 Exposition des résultats : endpoint `/analytics`
 
@@ -353,7 +390,7 @@ public Flux<Map<String, Long>> analytics() {
 
 Test dans le navigateur : `http://localhost:8080/analytics`
 
-![img_13.png](img_13.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 > Au démarrage, le flux est vide le temps que Kafka Streams calcule ses premiers résultats.
 
@@ -412,7 +449,7 @@ Accès : `http://localhost:8080/index.html`
 
 **Résultat final :**
 
-![img_14.png](img_14.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 La courbe verte correspond à la page **P1** et la courbe rouge à la page **P2**. Elles montrent, en temps réel, le nombre de visites de chaque page sur les 5 dernières secondes.
 

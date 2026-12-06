@@ -1,4 +1,4 @@
-package halima.idouaksim.kafkaspringcloudstreams;
+package io.github.abdoheddaya.kafkaspringcloudstreams;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
